@@ -33,8 +33,19 @@
 
         /* Animasi Api Lilin & Asap */
         .flame {
+            position: relative;
+            display: block;
+            width: 20px;
+            height: 30px;
             transform-origin: center bottom;
             animation: flicker 0.6s ease-in-out infinite alternate;
+        }
+        .flame-inner {
+            position: absolute;
+            inset: 2px 3px 0;
+            border-radius: 55% 55% 48% 48% / 68% 68% 32% 32%;
+            background: radial-gradient(ellipse at 50% 72%, #fffde7 0 15%, #fde68a 32%, #fb923c 62%, #f97316 78%, transparent 80%);
+            filter: drop-shadow(0 0 7px rgba(255, 173, 51, .9));
         }
         @keyframes flicker {
             0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
@@ -43,10 +54,17 @@
         }
 
         .smoke {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
             opacity: 0;
             pointer-events: none;
+            background: radial-gradient(circle, rgba(235,235,245,.75), rgba(190,190,210,.18) 68%, transparent 72%);
+            filter: blur(1px);
         }
-        .smoke.active {
+        .smoke.active,
+        .smoke.smoke-active {
             animation: smokeRise 2.2s ease-out forwards;
         }
         @keyframes smokeRise {
@@ -56,13 +74,13 @@
         }
 
         /* Animasi Kado Pembuka */
-        .gift-box-lid {
+        .gift-lid {
             transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .gift-wrapper:hover .gift-box-lid {
+        .gift-container:hover .gift-lid {
             transform: translateY(-14px) rotate(-5deg);
         }
-        .gift-opened .gift-box-lid {
+        .gift-opened .gift-lid {
             transform: translateY(-120px) rotate(-25deg);
             opacity: 0;
         }
@@ -222,20 +240,20 @@ body::before {
     from { transform: translateY(0); }
     to { transform: translateY(-280px); }
 }
-#main-content { position: relative; z-index: 1; }
+#mainCelebration { position: relative; z-index: 1; }
 
 /* Layar pembuka: malam ungu-biru dengan cahaya pesta */
-#intro-screen {
+#introScreen {
     background:
         radial-gradient(circle at 50% 35%, rgba(255, 190, 90, .18), transparent 22%),
         radial-gradient(ellipse at 15% 15%, rgba(150, 70, 220, .34), transparent 42%),
         radial-gradient(ellipse at 90% 85%, rgba(30, 160, 190, .22), transparent 40%),
         linear-gradient(135deg, #090817 0%, #1b1238 52%, #101b35 100%) !important;
 }
-#intro-screen h1,
-#intro-screen p { color: #fff3ff !important; }
-#intro-screen p { color: #d9cce9 !important; }
-#intro-screen > div > span {
+#introScreen h1,
+#introScreen p { color: #fff3ff !important; }
+#introScreen p { color: #d9cce9 !important; }
+#introScreen > div > span {
     background: rgba(255,255,255,.10) !important;
     color: #ffd6f0 !important;
     border-color: rgba(255,190,225,.28) !important;
@@ -265,12 +283,12 @@ header .text-rose-600 { color: #ffb5dc !important; }
     background: rgba(255,255,255,.08) !important;
     border-color: rgba(255,255,255,.14) !important;
 }
-#main-content .text-gray-900,
-#main-content .text-gray-800,
-#main-content .text-gray-700 { color: #f8edff !important; }
-#main-content .text-gray-600,
-#main-content .text-gray-500 { color: #cbbddd !important; }
-#main-content .border-white { border-color: rgba(244,190,255,.2) !important; }
+#mainCelebration .text-gray-900,
+#mainCelebration .text-gray-800,
+#mainCelebration .text-gray-700 { color: #f8edff !important; }
+#mainCelebration .text-gray-600,
+#mainCelebration .text-gray-500 { color: #cbbddd !important; }
+#mainCelebration .border-white { border-color: rgba(244,190,255,.2) !important; }
 
 /* Panel langit doa */
 #sky-canvas,
@@ -285,43 +303,43 @@ header .text-rose-600 { color: #ffb5dc !important; }
 }
 
 /* Kartu doa dinamis dan panel konten */
-#wishes-cards-grid > *,
+#wishesGrid > *,
 #edelweiss-section .bg-white,
-#main-content article,
-#main-content .wish-card {
+#mainCelebration article,
+#mainCelebration .wish-card {
     background-color: rgba(25, 19, 49, .82);
     color: #f8edff;
     border-color: rgba(238,190,255,.2);
 }
-#wishes-cards-grid p,
-#main-content input,
-#main-content textarea,
-#main-content select {
+#wishesGrid p,
+#mainCelebration input,
+#mainCelebration textarea,
+#mainCelebration select {
     color: #fff4ff;
 }
-#main-content input,
-#main-content textarea,
-#main-content select {
+#mainCelebration input,
+#mainCelebration textarea,
+#mainCelebration select {
     background: rgba(8, 8, 25, .62) !important;
     border-color: rgba(229,190,255,.25) !important;
 }
-#main-content input::placeholder,
-#main-content textarea::placeholder { color: #a99abf !important; }
+#mainCelebration input::placeholder,
+#mainCelebration textarea::placeholder { color: #a99abf !important; }
 
 /* Aksen pesta: kilau lembut pada elemen interaktif */
 button {
     transition: transform .22s ease, filter .22s ease, box-shadow .22s ease;
 }
-#main-content button:hover,
-#intro-screen button:hover {
+#mainCelebration button:hover,
+#introScreen button:hover {
     filter: brightness(1.12) saturate(1.12);
 }
-#main-content button:focus-visible,
-#intro-screen button:focus-visible {
+#mainCelebration button:focus-visible,
+#introScreen button:focus-visible {
     outline: 2px solid #f8c9ff;
     outline-offset: 3px;
 }
-#gift-container { filter: drop-shadow(0 0 22px rgba(255,190,90,.22)); }
+#giftBoxWrapper { filter: drop-shadow(0 0 22px rgba(255,190,90,.22)); }
 .balloon { filter: drop-shadow(0 0 10px rgba(255,255,255,.14)); }
 .wish-lantern-anim { filter: drop-shadow(0 0 14px rgba(255,190,80,.26)); }
 
@@ -330,16 +348,8 @@ button {
 ::-webkit-scrollbar-thumb { background: linear-gradient(#bd72d9, #f28ab9) !important; }
 ::-webkit-scrollbar-thumb:hover { background: #ffd07c !important; }
 
-/* Aksesibilitas: hormati preferensi pengurangan gerak */
-@media (prefers-reduced-motion: reduce) {
-    body::before { animation: none; }
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-    }
-}
+/* Animasi perayaan tetap aktif agar seluruh efek visual tampil konsisten. */
+
 
 /* ==========================================================
    RESTORE: KARTU DOA & HARAPAN DENGAN ANIMASI FLIP 3D
@@ -420,9 +430,31 @@ button {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .flip-card-inner {
-        transition-duration: .01ms;
-        -webkit-transition-duration: .01ms;
-    }
+
+
+
+/* Perbaikan animasi kado: nama class disamakan dengan SVG pada index.html */
+.gift-lid {
+    transform-box: fill-box;
+    transform-origin: center center;
+    transition: transform .65s cubic-bezier(.34, 1.56, .64, 1), opacity .55s ease;
 }
+.gift-container:hover .gift-lid {
+    transform: translateY(-10px) rotate(-4deg);
+}
+.gift-opened .gift-lid {
+    transform: translateY(-115px) rotate(-22deg);
+    opacity: 0;
+}
+
+/* Animasi utama halaman ulang tahun */
+#introScreen .gift-box-wrapper { animation: giftWiggle 2.2s ease-in-out infinite; }
+@keyframes giftWiggle {
+  0%,100% { transform: rotate(-3deg) scale(1); }
+  25% { transform: rotate(3deg) scale(1.03); }
+  50% { transform: rotate(-2deg) scale(1.01); }
+  75% { transform: rotate(2deg) scale(1.03); }
+}
+#mainCelebration { position: relative; z-index: 10; }
+#balloonsContainer { z-index: 2; }
+#celebrationCanvas { z-index: 40; }
