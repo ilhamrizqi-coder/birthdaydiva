@@ -301,9 +301,27 @@ const celebrationColors = [
 ];
 
 function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    if (!canvas || !ctx) return;
+
+    const width = window.innerWidth ||
+        document.documentElement.clientWidth;
+
+    const height = window.innerHeight ||
+        document.documentElement.clientHeight;
+
+    canvas.width = Math.max(1, width);
+    canvas.height = Math.max(1, height);
+
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
 }
+
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', function() {
+    setTimeout(resizeCanvas, 300);
+});
+
+resizeCanvas();
 
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
